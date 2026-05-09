@@ -175,7 +175,9 @@
     @apply flex flex-col gap-3;
 
     .poster {
-      @apply h-75 w-full rounded-lg object-cover;
+      @apply w-full rounded-lg object-cover;
+      width: 100%;
+      height: auto;
     }
 
     .title {
@@ -207,7 +209,9 @@
         @apply flex flex-2 flex-col gap-8 max-lg:w-full;
 
         .banner {
-          @apply max-h-114.25 w-full rounded-lg object-cover;
+          @apply w-full rounded-lg object-cover;
+          width: 100%;
+          height: auto;
         }
 
         .agenda {
