@@ -54,6 +54,17 @@ bookingSchema.pre('save', async function () {
   }
 });
 
+// Ensure one booking per event per email
+bookingSchema.index({ eventId: 1, email: 1 }, { unique: true, name: 'unique_event_email' });
+
+/**
+ * Note: Event existence validation and atomic booking creation should be handled
+ * in the booking service layer using mongoose sessions/transactions to prevent
+ * TOCTOU (Time-of-Check-Time-of-Use) race conditions. Schema-level pre-save hooks
+ * cannot guarantee atomicity. Move validation logic to: service.createBooking(eventId, email)
+ * which wraps Event.findById + Booking.create in a single transaction.
+ */
+
 const Booking: Model<IBooking> =
   mongoose.models.Booking || mongoose.model<IBooking>('Booking', bookingSchema);
 

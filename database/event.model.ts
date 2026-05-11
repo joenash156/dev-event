@@ -61,10 +61,18 @@ const eventSchema = new Schema<IEvent>(
     date: {
       type: String,
       required: [true, 'Event date is required'],
+      validate: {
+        validator: (value: string) => /^\d{4}-\d{2}-\d{2}$/.test(value),
+        message: 'Date must be in YYYY-MM-DD format',
+      },
     },
     time: {
       type: String,
       required: [true, 'Event time is required'],
+      validate: {
+        validator: (value: string) => /^([01]\d|2[0-3]):[0-5]\d$/.test(value),
+        message: 'Time must be in HH:mm format (24-hour)',
+      },
     },
     mode: {
       type: String,
