@@ -1,8 +1,9 @@
 import posthog from "posthog-js";
+import { env } from "./configs/env.config";
 
-posthog.init(process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN!, {
+posthog.init(env.posthogProjectToken, {
   api_host: "/ingest",
-  flags_api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST,
+  flags_api_host: env.posthogHost,
   ui_host: "https://us.posthog.com",
   defaults: "2026-01-30",
   capture_exceptions: true,
